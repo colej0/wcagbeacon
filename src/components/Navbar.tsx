@@ -24,6 +24,14 @@ export function Navbar() {
           <Link href="/for/agencies" className="hover:text-indigo-700 hidden md:inline">
             For Agencies
           </Link>
+          <a
+            href="https://chromewebstore.google.com/detail/wcagbeacon-%E2%80%94-accessibilit/jaicnikjaapmjkdcaccihjndklekmhml"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden sm:inline-flex items-center rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1 text-indigo-800 hover:bg-indigo-100"
+          >
+            Add to Chrome
+          </a>
           <Link href="/pricing" className="hover:text-indigo-700">
             Pricing
           </Link>

@@ -37,7 +37,11 @@ export default function WcagCheckerPage() {
         <div className="rounded-xl border border-slate-200 bg-white p-5">
           <h2 className="font-bold text-slate-900">Honest Coverage Disclosure</h2>
           <p className="mt-1 text-sm text-slate-600">
-            Server scans analyze static HTML. Pair with the WCAGBeacon Chrome extension for computed color contrast and JavaScript-rendered UI.
+            Server scans analyze static HTML. Pair with the{" "}
+            <a href="https://chromewebstore.google.com/detail/wcagbeacon-%E2%80%94-accessibilit/jaicnikjaapmjkdcaccihjndklekmhml" target="_blank" rel="noopener noreferrer" className="font-semibold text-indigo-700 underline hover:text-indigo-900">
+              WCAGBeacon Chrome extension
+            </a>{" "}
+            for computed color contrast and JavaScript-rendered UI.
           </p>
         </div>
       </section>

@@ -4,6 +4,9 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import type { ImpactLevel, NormalizedViolation, ScanResult } from "@/lib/scanner";
 
+const CHROME_STORE_URL =
+  "https://chromewebstore.google.com/detail/wcagbeacon-%E2%80%94-accessibilit/jaicnikjaapmjkdcaccihjndklekmhml";
+
 interface ApiScanResponse extends ScanResult {
   reportId?: string | null;
   error?: string;
@@ -110,7 +113,17 @@ export function ScannerWidget({ initialUrl = "" }: { initialUrl?: string }) {
             <span className="inline-flex items-center rounded-full bg-slate-100 px-2.5 py-0.5 font-medium text-slate-800">
               Mode: Static HTML + axe-core scan (server)
             </span>
-            <span>Need computed color contrast &amp; JS-rendered UI? Use the WCAGBeacon Chrome extension.</span>
+            <span>
+              Need computed color contrast &amp; JS-rendered UI?{" "}
+              <a
+                href={CHROME_STORE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-indigo-700 underline hover:text-indigo-900"
+              >
+                Add WCAGBeacon to Chrome
+              </a>
+            </span>
           </div>
           <button
             type="button"
@@ -158,6 +171,16 @@ export function ScannerWidget({ initialUrl = "" }: { initialUrl?: string }) {
             <strong>Full rendered browser scan (includes computed color contrast &amp; JS-rendered UI)</strong>,
             scan the page directly in your browser using the WCAGBeacon Chrome extension.
           </p>
+          <div className="mt-4">
+            <a
+              href={CHROME_STORE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center rounded-lg bg-indigo-700 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-800"
+            >
+              Add WCAGBeacon to Chrome
+            </a>
+          </div>
         </div>
       )}
 
@@ -248,6 +271,14 @@ export function ScannerWidget({ initialUrl = "" }: { initialUrl?: string }) {
               <p className="mt-1 text-sm">
                 This static HTML check passed {result.counts.passes} automated axe-core rules. Remember that static HTML checks do not evaluate computed color contrast, keyboard focus traps, or JavaScript-rendered UI — run the WCAGBeacon Chrome extension for a full rendered browser check.
               </p>
+              <a
+                href={CHROME_STORE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-3 inline-flex items-center rounded-lg bg-indigo-700 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-800"
+              >
+                Add WCAGBeacon to Chrome
+              </a>
             </div>
           ) : (
             <div className="space-y-6">

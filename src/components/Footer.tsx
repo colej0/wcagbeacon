@@ -17,6 +17,11 @@ export function Footer() {
               <li><Link href="/wcag-checker" className="hover:text-indigo-700">WCAG 2.2 Checker</Link></li>
               <li><Link href="/ada-compliance-checker" className="hover:text-indigo-700">ADA Compliance Checker</Link></li>
               <li><Link href="/for/agencies" className="hover:text-indigo-700">For Web Agencies</Link></li>
+              <li>
+                <a href="https://chromewebstore.google.com/detail/wcagbeacon-%E2%80%94-accessibilit/jaicnikjaapmjkdcaccihjndklekmhml" target="_blank" rel="noopener noreferrer" className="hover:text-indigo-700">
+                  Add to Chrome
+                </a>
+              </li>
             </ul>
           </div>
           <div>

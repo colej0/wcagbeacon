@@ -79,6 +79,19 @@ export default async function HomePage({
         <p className="mt-4 text-lg text-slate-600">
           Run a free no-login WCAG 2.2 scan below, or monitor up to 100 client websites for accessibility regressions with flat-rate pricing and white-label reports.
         </p>
+        <div className="mt-6 flex flex-wrap items-center gap-3">
+          <a
+            href="https://chromewebstore.google.com/detail/wcagbeacon-%E2%80%94-accessibilit/jaicnikjaapmjkdcaccihjndklekmhml"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center rounded-xl border border-indigo-300 bg-white px-4 py-2.5 text-sm font-semibold text-indigo-800 hover:bg-indigo-50"
+          >
+            Add to Chrome — free extension
+          </a>
+          <span className="text-sm text-slate-600">
+            Full rendered browser scans with computed color contrast, right in your tab.
+          </span>
+        </div>
       </div>
 
       <div className="mt-8">
@@ -114,7 +127,15 @@ export default async function HomePage({
             <p className="mt-2 text-sm text-slate-700">
               Runs axe-core directly inside your active Chrome tab with zero remote code and minimal permissions. Evaluates computed color contrast, SPAs, authenticated pages, and highlights failing elements right on the page.
             </p>
-            <div className="mt-4">
+            <div className="mt-4 flex flex-wrap items-center gap-4">
+              <a
+                href="https://chromewebstore.google.com/detail/wcagbeacon-%E2%80%94-accessibilit/jaicnikjaapmjkdcaccihjndklekmhml"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center rounded-lg bg-indigo-700 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-800"
+              >
+                Add to Chrome
+              </a>
               <Link
                 href="/support"
                 className="text-sm font-semibold text-indigo-700 underline hover:text-indigo-900"
