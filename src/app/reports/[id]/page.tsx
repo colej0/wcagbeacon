@@ -60,6 +60,23 @@ export default async function ReportPage({
         <PrintButton />
       </div>
 
+      {!isWhiteLabel ? (
+        <div className="print:hidden flex flex-col gap-3 rounded-xl border border-indigo-200 bg-indigo-50/60 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-sm text-slate-800">
+            <span className="font-semibold text-slate-900">Check any tab in 1 click</span>
+            <span className="text-slate-600"> — including full rendered DOM &amp; color contrast</span>
+          </p>
+          <a
+            href="https://chromewebstore.google.com/detail/wcagbeacon-%E2%80%94-accessibilit/jaicnikjaapmjkdcaccihjndklekmhml"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex shrink-0 items-center justify-center rounded-lg bg-indigo-700 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-800"
+          >
+            Add to Chrome →
+          </a>
+        </div>
+      ) : null}
+
       {scan.status !== "ok" ? (
         <div className="rounded-xl border border-amber-300 bg-amber-50 p-6 text-amber-950">
           <h2 className="text-lg font-bold">Scan could not be completed ({scan.status})</h2>

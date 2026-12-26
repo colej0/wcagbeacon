@@ -265,20 +265,27 @@ export function ScannerWidget({ initialUrl = "" }: { initialUrl?: string }) {
             </div>
           </div>
 
+          <div className="flex flex-col gap-3 rounded-xl border border-indigo-200 bg-indigo-50/60 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-sm text-slate-800">
+              <span className="font-semibold text-slate-900">Check any tab in 1 click</span>
+              <span className="text-slate-600"> — including full rendered DOM &amp; color contrast</span>
+            </p>
+            <a
+              href={CHROME_STORE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex shrink-0 items-center justify-center rounded-lg bg-indigo-700 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-800"
+            >
+              Add to Chrome →
+            </a>
+          </div>
+
           {result.violations.length === 0 ? (
             <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-6 text-emerald-950">
               <h3 className="text-lg font-bold">No static HTML WCAG 2.2 violations detected</h3>
               <p className="mt-1 text-sm">
                 This static HTML check passed {result.counts.passes} automated axe-core rules. Remember that static HTML checks do not evaluate computed color contrast, keyboard focus traps, or JavaScript-rendered UI — run the WCAGBeacon Chrome extension for a full rendered browser check.
               </p>
-              <a
-                href={CHROME_STORE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-3 inline-flex items-center rounded-lg bg-indigo-700 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-800"
-              >
-                Add WCAGBeacon to Chrome
-              </a>
             </div>
           ) : (
             <div className="space-y-6">
