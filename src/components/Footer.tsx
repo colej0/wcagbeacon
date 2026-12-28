@@ -4,7 +4,7 @@ export function Footer() {
   return (
     <footer className="no-print border-t border-slate-200 bg-white mt-16">
       <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-        <div className="grid gap-8 sm:grid-cols-2 md:grid-cols-4">
+        <div className="grid gap-8 sm:grid-cols-2 md:grid-cols-5">
           <div>
             <p className="text-base font-bold text-slate-900">WCAGBeacon</p>
             <p className="mt-2 text-sm text-slate-600">
@@ -16,6 +16,9 @@ export function Footer() {
             <ul className="mt-2 space-y-1.5 text-sm text-slate-600">
               <li><Link href="/wcag-checker" className="hover:text-indigo-700">WCAG 2.2 Checker</Link></li>
               <li><Link href="/ada-compliance-checker" className="hover:text-indigo-700">ADA Compliance Checker</Link></li>
+              <li><Link href="/contrast-checker" className="hover:text-indigo-700">Color Contrast Checker</Link></li>
+              <li><Link href="/eaa-compliance-checker" className="hover:text-indigo-700">EAA Checker</Link></li>
+              <li><Link href="/title-ii-accessibility-checker" className="hover:text-indigo-700">Title II Checker</Link></li>
               <li><Link href="/for/agencies" className="hover:text-indigo-700">For Web Agencies</Link></li>
               <li>
                 <a href="https://chromewebstore.google.com/detail/wcagbeacon-%E2%80%94-accessibilit/jaicnikjaapmjkdcaccihjndklekmhml" target="_blank" rel="noopener noreferrer" className="hover:text-indigo-700">
@@ -30,6 +33,14 @@ export function Footer() {
               <li><Link href="/pricing" className="hover:text-indigo-700">Pricing</Link></li>
               <li><Link href="/dashboard" className="hover:text-indigo-700">Dashboard</Link></li>
               <li><Link href="/signup" className="hover:text-indigo-700">Create Free Account</Link></li>
+            </ul>
+          </div>
+          <div>
+            <p className="text-sm font-semibold text-slate-900">Compare</p>
+            <ul className="mt-2 space-y-1.5 text-sm text-slate-600">
+              <li><Link href="/vs/accessibe" className="hover:text-indigo-700">WCAGBeacon vs accessiBe</Link></li>
+              <li><Link href="/vs/userway" className="hover:text-indigo-700">WCAGBeacon vs UserWay</Link></li>
+              <li><Link href="/vs/wave" className="hover:text-indigo-700">WCAGBeacon vs WAVE</Link></li>
             </ul>
           </div>
           <div>
