@@ -21,7 +21,8 @@ export function PricingClient() {
         body: JSON.stringify({ plan: planId, interval }),
       });
       if (res.status === 401) {
-        window.location.href = "/login?next=/pricing";
+        const next = `/checkout/start?plan=${planId}&interval=${interval}`;
+        window.location.href = `/login?next=${encodeURIComponent(next)}`;
         return;
       }
       const data = (await res.json()) as { url?: string; error?: string };

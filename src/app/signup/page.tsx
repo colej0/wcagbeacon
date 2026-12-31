@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { safeInternalPath } from "@/lib/safe-redirect";
 
 export default function SignupPage() {
   const router = useRouter();
@@ -11,6 +12,11 @@ export default function SignupPage() {
   const [agencyName, setAgencyName] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const [nextParam, setNextParam] = useState<string | null>(null);
+
+  useEffect(() => {
+    setNextParam(new URLSearchParams(window.location.search).get("next"));
+  }, []);
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -26,7 +32,8 @@ export default function SignupPage() {
       if (!res.ok) {
         setError(data.error || "Sign up failed.");
       } else {
-        router.push("/dashboard");
+        const next = new URLSearchParams(window.location.search).get("next");
+        router.push(safeInternalPath(next));
         router.refresh();
       }
     } catch {
@@ -105,7 +112,10 @@ export default function SignupPage() {
 
         <p className="mt-6 text-center text-sm text-slate-600">
           Already have an account?{" "}
-          <Link href="/login" className="font-semibold text-indigo-700 underline">
+          <Link
+              href={nextParam ? `/login?next=${encodeURIComponent(nextParam)}` : "/login"}
+              className="font-semibold text-indigo-700 underline"
+            >
             Sign in
           </Link>
         </p>
